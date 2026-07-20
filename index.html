@@ -1,0 +1,244 @@
+<!-- Reasons I Love You Generator -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap');
+
+  :root{
+    --blush:#f6e2e6;
+    --rose-deep:#b5495b;
+    --rose-mid:#d97186;
+    --plum:#3a2036;
+    --cream:#fff8f3;
+    --gold:#d9a441;
+  }
+
+  #reasons-root{
+    all:initial;
+    * { box-sizing:border-box; }
+    font-family:'Inter', sans-serif;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-height:100vh; width:100%;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(217,164,65,0.10), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(181,73,91,0.10), transparent 45%),
+      var(--cream);
+    color:var(--plum);
+    padding:40px 20px;
+    position:relative;
+    overflow:hidden;
+  }
+
+  #reasons-root .eyebrow{
+    font-size:0.72rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--rose-deep);
+    margin-bottom:10px; font-weight:600;
+  }
+  #reasons-root h1{
+    font-family:'Fraunces', serif; font-weight:600; font-size:2.3rem; margin:0 0 34px; text-align:center;
+    color:var(--plum);
+  }
+
+  #reasons-root .stage{
+    position:relative; width:min(440px, 88vw); height:260px;
+    display:flex; align-items:center; justify-content:center;
+    perspective:1400px;
+  }
+
+  #reasons-root .card{
+    position:absolute; inset:0; border-radius:18px;
+    background:var(--blush);
+    border:1px solid rgba(181,73,91,0.18);
+    box-shadow:0 18px 40px rgba(58,32,54,0.14), 0 4px 10px rgba(58,32,54,0.08);
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    padding:34px 30px;
+  }
+  #reasons-root .card .num{
+    position:absolute; top:16px; left:20px; font-family:'Inter',sans-serif; font-size:0.72rem;
+    letter-spacing:0.08em; color:var(--rose-mid); font-weight:600;
+  }
+  #reasons-root .card p{
+    font-family:'Caveat', cursive; font-size:1.9rem; line-height:1.35; color:var(--plum); margin:0;
+  }
+  #reasons-root .card .heart-mark{
+    position:absolute; bottom:16px; right:18px; font-size:1rem; color:var(--rose-deep); opacity:0.55;
+  }
+
+  #reasons-root .card.enter{ animation:flipIn 0.55s cubic-bezier(.25,.8,.3,1.2); }
+  #reasons-root .card.leave{ animation:flipOut 0.4s ease forwards; }
+
+  @keyframes flipIn{
+    from{ opacity:0; transform:rotateY(-90deg) scale(0.9); }
+    60%{ opacity:1; }
+    to{ opacity:1; transform:rotateY(0deg) scale(1); }
+  }
+  @keyframes flipOut{
+    from{ opacity:1; transform:rotateY(0deg) scale(1); }
+    to{ opacity:0; transform:rotateY(90deg) scale(0.9); }
+  }
+
+  #reasons-root .btn{
+    margin-top:36px;
+    font-family:'Inter', sans-serif; font-weight:600; font-size:0.92rem; letter-spacing:0.02em;
+    background:var(--rose-deep); color:var(--cream); border:none; border-radius:30px;
+    padding:14px 30px; cursor:pointer;
+    box-shadow:0 8px 20px rgba(181,73,91,0.35);
+    transition:transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+    display:flex; align-items:center; gap:8px;
+  }
+  #reasons-root .btn:hover{ background:var(--rose-mid); transform:translateY(-2px); box-shadow:0 10px 26px rgba(181,73,91,0.4); }
+  #reasons-root .btn:active{ transform:translateY(0); }
+  #reasons-root .btn svg{ width:16px; height:16px; }
+
+  #reasons-root .counter{
+    margin-top:14px; font-size:0.78rem; color:#a3788c;
+  }
+
+  #reasons-root .floaters{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+  #reasons-root .float-heart{
+    position:absolute; bottom:-20px; font-size:1rem; color:var(--rose-mid); opacity:0;
+    animation:floatUp 1.6s ease-out forwards;
+  }
+  @keyframes floatUp{
+    0%{ opacity:0; transform:translateY(0) scale(0.6) rotate(0deg); }
+    15%{ opacity:0.8; }
+    100%{ opacity:0; transform:translateY(-220px) scale(1.1) rotate(20deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    #reasons-root *{ animation:none !important; transition:none !important; }
+  }
+</style>
+
+<div id="reasons-root">
+  <div class="floaters" id="floaters"></div>
+  <div class="eyebrow">an infinite list, really</div>
+  <h1>Reasons I Love You</h1>
+
+  <div class="stage" id="stage"></div>
+
+  <button class="btn" id="shuffle-btn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"></path><path d="M4 20L21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15l6 6"></path><path d="M4 4l5 5"></path></svg>
+    Give me another
+  </button>
+  <div class="counter" id="counter"></div>
+</div>
+
+<script>
+(function(){
+  // Edit this list freely — make it as long and specific as you want.
+  const reasons = [
+    "You always understand and listen to all of my bullshit.",
+    "The way you call me 'Jaanu or Baby'.",
+    "The way you get Jealous when I'm talking to some other girl.",
+    "'Your Eyes' whenever you you laugh, blush or smile your eyes squint, is the best and cutest part.",
+    "You always remind me to eat and drink water, every single day without failing.",
+    "You remember the little things I mention once and never bring up again.",
+    "You make ordinary days feel like they matter.",
+    "The way your whole face changes when you're really listening to me.",
+    "You make me want to be a better person, just by being who you are.",
+    "'Your Nose' it'sooo cute.",
+    "You get angry whenever I shit talk bout myself.",
+    "You think bout what i will feel before yourself",
+    "How every new thing I learn about you makes me like you more.",
+    "How you make me want to be around way more than I expected to.",
+    "How a single text from you can fix my whole mood",
+    "The way you remember tiny things I said once, like it mattered to you.",
+    "How even silence with you doesn't feel awkward.",
+    "How excited I get just thinking about all the things we haven't done yet.",
+    "The way I catch myself smiling at my phone when you text.",
+    "The way you ask me questions and then it turned out to be a TEST",
+    "The way my stomach does something weird every time you smile at me first.",
+    "How I still can't believe you actually like me back.",
+    "How nervous I still get before I see you, even now.",
+    "The way you made up a story to hold hands for the very first time",
+  ];
+
+  let deck = [];
+  let idx = 0;
+  let shownCount = 0;
+
+  function shuffle(arr){
+    const a = [...arr];
+    for(let i = a.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function refillDeck(){
+    deck = shuffle(reasons);
+    idx = 0;
+  }
+
+  function playChime(){
+    try{
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const now = ctx.currentTime;
+      [660, 880].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0, now + i*0.08);
+        gain.gain.linearRampToValueAtTime(0.05, now + i*0.08 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i*0.08 + 0.4);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(now + i*0.08);
+        osc.stop(now + i*0.08 + 0.45);
+      });
+    }catch(e){ /* audio not available, skip silently */ }
+  }
+
+  function spawnFloaters(){
+    const container = document.getElementById('floaters');
+    const stageRect = document.getElementById('stage').getBoundingClientRect();
+    const rootRect = document.getElementById('reasons-root').getBoundingClientRect();
+    const baseX = stageRect.left - rootRect.left + stageRect.width/2;
+    const baseY = stageRect.top - rootRect.top + stageRect.height;
+    for(let i = 0; i < 5; i++){
+      const heart = document.createElement('div');
+      heart.className = 'float-heart';
+      heart.textContent = '♥';
+      const offset = (Math.random() - 0.5) * 140;
+      heart.style.left = (baseX + offset) + 'px';
+      heart.style.top = baseY + 'px';
+      heart.style.animationDelay = (Math.random() * 0.2) + 's';
+      heart.style.fontSize = (0.8 + Math.random()*0.8) + 'rem';
+      container.appendChild(heart);
+      setTimeout(() => heart.remove(), 2000);
+    }
+  }
+
+  function showCard(text, animate){
+    const stage = document.getElementById('stage');
+    const old = stage.querySelector('.card');
+    const card = document.createElement('div');
+    card.className = 'card' + (animate ? ' enter' : '');
+    card.innerHTML = `<div class="num">#${shownCount}</div><p></p><div class="heart-mark">♥</div>`;
+    card.querySelector('p').textContent = text;
+
+    if(old){
+      old.classList.remove('enter');
+      old.classList.add('leave');
+      setTimeout(() => old.remove(), 380);
+    }
+    stage.appendChild(card);
+  }
+
+  function next(){
+    if(idx >= deck.length) refillDeck();
+    const text = deck[idx];
+    idx++;
+    shownCount++;
+    showCard(text, true);
+    playChime();
+    spawnFloaters();
+    document.getElementById('counter').textContent =
+      shownCount === 1 ? "reason 1 of endless" : `reason ${shownCount} of endless`;
+  }
+
+  document.getElementById('shuffle-btn').addEventListener('click', next);
+
+  refillDeck();
+  next();
+})();
+</script>
